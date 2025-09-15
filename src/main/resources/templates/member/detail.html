@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>회원 상세</title>
+</head>
+<body>
+<h1>회원 상세</h1>
+<table border="1">
+  <tr><th>ID</th><td th:text="${member.id}">ID</td></tr>
+  <tr><th>PW</th><td th:text="${member.pw}">PW</td></tr>
+  <tr><th>주소</th><td th:text="${member.addr}">ADDR</td></tr>
+  <tr><th>전화번호</th><td th:text="${member.tel}">TEL</td></tr>
+</table>
+<a th:href="@{/member/list}">목록으로</a>
+<a th:href="@{/member/edit(id=${member.id})}">수정</a>
+</body>
+</html>

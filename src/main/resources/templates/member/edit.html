@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 수정</title>
+</head>
+<body>
+<h1>회원 수정</h1>
+<form th:action="@{/member/edit}" method="post" th:object="${member}">
+    <label>ID: <input type="text" th:field="*{id}" readonly/></label><br/>
+    <label>PW: <input type="text" th:field="*{pw}" required/></label><br/>
+    <label>주소: <input type="text" th:field="*{addr}"/></label><br/>
+    <label>전화번호: <input type="text" th:field="*{tel}"/></label><br/>
+    <button type="submit">수정</button>
+</form>
+<a th:href="@{/member/list}">목록으로</a>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 목록</title>
+</head>
+<body>
+<h1>회원 목록</h1>
+<a th:href="@{/member/create}">회원 등록</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>PW</th>
+        <th>주소</th>
+        <th>전화번호</th>
+        <th>상세</th>
+        <th>수정</th>
+        <th>삭제</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="member : ${list}">
+        <td th:text="${member.id}">ID</td>
+        <td th:text="${member.pw}">PW</td>
+        <td th:text="${member.addr}">ADDR</td>
+        <td th:text="${member.tel}">TEL</td>
+        <td><a th:href="@{/member/detail(id=${member.id})}">상세</a></td>
+        <td><a th:href="@{/member/edit(id=${member.id})}">수정</a></td>
+        <td>
+            <form th:action="@{/member/delete}" method="post">
+                <input type="hidden" name="id" th:value="${member.id}"/>
+                <button type="submit">삭제</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
