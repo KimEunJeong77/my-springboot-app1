@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.EmpMapper">
+
+    <!-- 공통 resultMap 정의 -->
+    <resultMap id="empResultMap" type="com.example.demo.dto.EmpDTO">
+        <id property="id" column="ID"/>
+        <result property="lastName" column="LAST_NAME"/>
+        <result property="firstName" column="FIRST_NAME"/>
+        <result property="userId" column="USERID"/>
+        <result property="startDate" column="START_DATE"/>
+        <result property="comments" column="COMMENTS"/>
+        <result property="managerId" column="MANAGER_ID"/>
+        <result property="title" column="TITLE"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="salary" column="SALARY"/>
+        <result property="commissionPct" column="COMMISSION_PCT"/>
+    </resultMap>
+
+    <!-- 전체 조회 -->
+    <select id="findAll" resultMap="empResultMap">
+        SELECT
+            ID,
+            LAST_NAME,
+            FIRST_NAME,
+            USERID,
+            START_DATE,
+            COMMENTS,
+            MANAGER_ID,
+            TITLE,
+            DEPT_ID,
+            SALARY,
+            COMMISSION_PCT
+        FROM s_emp
+        ORDER BY ID
+    </select>
+
+    <!-- ID로 조회 -->
+    <select id="findById" parameterType="int" resultMap="empResultMap">
+        SELECT
+            ID,
+            LAST_NAME,
+            FIRST_NAME,
+            USERID,
+            START_DATE,
+            COMMENTS,
+            MANAGER_ID,
+            TITLE,
+            DEPT_ID,
+            SALARY,
+            COMMISSION_PCT
+        FROM s_emp
+        WHERE ID = #{id}
+    </select>
+
+    <!-- 삽입 -->
+    <insert id="insert" parameterType="com.example.demo.dto.EmpDTO">
+        INSERT INTO s_emp (
+            ID,
+            LAST_NAME,
+            FIRST_NAME,
+            USERID,
+            START_DATE,
+            COMMENTS,
+            MANAGER_ID,
+            TITLE,
+            DEPT_ID,
+            SALARY,
+            COMMISSION_PCT
+        ) VALUES (
+                     #{id},
+                     #{lastName},
+                     #{firstName},
+                     #{userId},
+                     #{startDate},
+                     #{comments},
+                     #{managerId},
+                     #{title},
+                     #{deptId},
+                     #{salary},
+                     #{commissionPct}
+                 )
+    </insert>
+
+    <!-- 수정 -->
+    <update id="updateEmp" parameterType="com.example.demo.dto.EmpDTO">
+        UPDATE s_emp
+        SET LAST_NAME = #{lastName},
+            FIRST_NAME = #{firstName},
+            USERID = #{userId},
+            START_DATE = #{startDate},
+            COMMENTS = #{comments},
+            MANAGER_ID = #{managerId},
+            TITLE = #{title},
+            DEPT_ID = #{deptId},
+            SALARY = #{salary},
+            COMMISSION_PCT = #{commissionPct}
+        WHERE ID = #{id}
+    </update>
+
+    <!-- 삭제 -->
+    <delete id="deleteEmp" parameterType="int">
+        DELETE FROM s_emp
+        WHERE ID = #{id}
+    </delete>
+
+</mapper>

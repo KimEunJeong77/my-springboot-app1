@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.MemberDTO;
+import com.example.demo.exception.MemberNotFoundException;
 import com.example.demo.mapper.MemberMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,8 +28,11 @@ public class MemberServiceImpl implements MemberService {
 	/** 회원 상세 조회 */
 	@Override
 	public MemberDTO getMemberById(String id) {
-		log.info("회원 상세 조회, id={}", id);
-		return memberMapper.findById(id);
+		MemberDTO member = memberMapper.findById(id);
+		if (member == null) {
+			throw new MemberNotFoundException(id); // 없으면 예외
+		}
+		return member;
 	}
 
 	/** 회원 등록 */
@@ -40,15 +44,21 @@ public class MemberServiceImpl implements MemberService {
 
 	/** 회원 수정 */
 	@Override
-	public int updateMember(MemberDTO member) {
-		log.info("회원 수정, member={}", member);
-		return memberMapper.update(member);
+	public void updateMember(MemberDTO member) {
+		int rows = memberMapper.updateMember(member);
+		if (rows == 0) {
+			throw new MemberNotFoundException(member.getId()); // 없으면 예외
+		}
 	}
 
 	/** 회원 삭제 */
 	@Override
-	public int deleteMember(String id) {
-		log.info("회원 삭제, id={}", id);
-		return memberMapper.delete(id);
+	public void deleteMember(String id) {
+		int rows = memberMapper.deleteMember(id);
+		if (rows == 0) {
+			throw new MemberNotFoundException(id); // 없으면 예외
+		}
+		log.info("회원 삭제 완료, id={}", id);
 	}
+
 }

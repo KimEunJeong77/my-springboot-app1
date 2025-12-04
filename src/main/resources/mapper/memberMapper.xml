@@ -50,7 +50,7 @@
     </insert>
 
     <!-- 회원 수정 -->
-    <update id="update" parameterType="com.example.demo.dto.MemberDTO">
+    <update id="updateMember" parameterType="com.example.demo.dto.MemberDTO">
         UPDATE member
         SET pw   = #{pw},
             addr = #{addr},
@@ -59,7 +59,7 @@
     </update>
 
     <!-- 회원 삭제 -->
-    <delete id="delete" parameterType="string">
+    <delete id="deleteMember" parameterType="string">
         DELETE FROM member
         WHERE id = #{id}
     </delete>
